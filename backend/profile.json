@@ -1,0 +1,171 @@
+{
+  "chapter": 30,
+  "title": "Internal MCP Platform Control Plane",
+  "concept": "MCP Platform Architecture: Control Plane and Data Plane",
+  "domain": "Cloud Infrastructure",
+  "policy": "Separate control and data planes define APIs, tenancy, state ownership and failure isolation.",
+  "entities": [
+    "Server registration",
+    "tenant",
+    "policy bundle",
+    "route",
+    "platform event"
+  ],
+  "capabilities": [
+    {
+      "name": "server_registration",
+      "description": "Server registration",
+      "server": "primary"
+    },
+    {
+      "name": "policy_configuration",
+      "description": "policy configuration",
+      "server": "primary"
+    },
+    {
+      "name": "tenant_management",
+      "description": "tenant management",
+      "server": "primary"
+    },
+    {
+      "name": "runtime_routing",
+      "description": "runtime routing",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "platform-review",
+  "records": [
+    {
+      "id": "c62fbfd4-5072-46cb-86d2-cbf4d9699453",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Server registration / synthetic alpha",
+      "kind": "Server registration",
+      "data": {
+        "registration": {
+          "name": "fixed-domain-server",
+          "approved": true,
+          "owner": "platform-team"
+        },
+        "policy_bundle": "sandbox-policy-v1"
+      }
+    },
+    {
+      "id": "5ccbc4a7-e0bc-4f96-aee7-e0cf7ac465fd",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Server registration / synthetic beta",
+      "kind": "Server registration",
+      "data": {
+        "registration": {
+          "name": "fixed-domain-server",
+          "approved": true,
+          "owner": "platform-team"
+        },
+        "policy_bundle": "sandbox-policy-v1"
+      }
+    },
+    {
+      "id": "eecbd5aa-3440-4fab-a665-7f4b65057db2",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Server registration / synthetic alpha",
+      "kind": "Server registration",
+      "data": {
+        "registration": {
+          "name": "fixed-domain-server",
+          "approved": true,
+          "owner": "platform-team"
+        },
+        "policy_bundle": "sandbox-policy-v1"
+      }
+    },
+    {
+      "id": "b5772bbe-f150-4958-b517-fd60085af7dd",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Server registration / synthetic beta",
+      "kind": "Server registration",
+      "data": {
+        "registration": {
+          "name": "fixed-domain-server",
+          "approved": true,
+          "owner": "platform-team"
+        },
+        "policy_bundle": "sandbox-policy-v1"
+      }
+    }
+  ],
+  "example_parameters": {
+    "plane": "control"
+  },
+  "denied_parameters": {
+    "plane": "data"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "plane": {
+        "type": "string",
+        "default": "control",
+        "maxLength": 1000,
+        "enum": [
+          "control",
+          "data"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "registration": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "owner": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "approved",
+          "owner"
+        ]
+      },
+      "policy_bundle": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "registration",
+      "policy_bundle"
+    ]
+  },
+  "ui_port": 5203,
+  "api_port": 8030,
+  "accent": "#365f88",
+  "personas": [
+    "Platform admin",
+    "developer",
+    "security operator"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

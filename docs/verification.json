@@ -1,0 +1,17 @@
+{
+  "chapter": 30,
+  "directory": "CH30_Internal_MCP_Platform_Control_Plane",
+  "title": "Internal MCP Platform Control Plane",
+  "status": "verified-sandbox-companion",
+  "verification_scope": "reliability-v2",
+  "verification_base": "python:3.13-slim",
+  "backend_tests": 30,
+  "frontend_tests": 12,
+  "database_role": "application DML allowed; schema DDL denied",
+  "packaged_without_bind_mounts": "passed",
+  "browser_checks": 19,
+  "screenshots": 18,
+  "verified_at": "2026-11-10T17:24:10.349Z",
+  "duration_seconds": 89,
+  "limits": "Bounded synthetic companion; external integrations and production qualification are not claimed."
+}

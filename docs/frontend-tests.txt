@@ -1,0 +1,17 @@
+
+> mcp-ch30-internal-mcp-platform-control-plane@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-jSv3o7
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 119ms
+ ✓ src/learning.test.tsx (10 tests) 355ms
+   ✓ Chapter learning requirements (10)
+     ✓ scores all answers and resets 336ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:22:45
+   Duration  1.44s (environment 47%, tests 20%, transform 14%, setup 12%, import 6%, worker 1%)
+
